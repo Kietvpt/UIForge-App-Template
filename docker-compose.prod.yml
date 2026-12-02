@@ -52,8 +52,9 @@ services:
       Jwt__Key: ${JWT_KEY:?JWT_KEY is required in .env}
       Jwt__Issuer: ${JWT_ISSUER:-UIForge}
       Jwt__Audience: ${JWT_AUDIENCE:-UIForgeClient}
-      Cors__AllowedOrigins__0: ${PUBLIC_URL:-http://103.186.100.152}
-      Cors__AllowedOrigins__1: "http://localhost:3000"
+      Cors__AllowedOrigins__0: ${PUBLIC_URL:-https://uiforgedemo.online}
+      Cors__AllowedOrigins__1: "https://www.uiforgedemo.online"
+      Cors__AllowedOrigins__2: "http://localhost:3000"
     volumes:
       - backend_uploads:/app/uploads
     networks:
@@ -64,10 +65,26 @@ services:
     container_name: uiforge-frontend
     restart: unless-stopped
     mem_limit: 64m
-    ports:
-      - "80:80"
     depends_on:
       - backend
+    networks:
+      - app-network
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: uiforge-caddy
+    restart: unless-stopped
+    mem_limit: 48m
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - frontend
     networks:
       - app-network
 
@@ -78,3 +95,5 @@ networks:
 volumes:
   postgres_data:
   backend_uploads:
+  caddy_data:
+  caddy_config:
