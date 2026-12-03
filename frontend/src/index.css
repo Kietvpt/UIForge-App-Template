@@ -1,5 +1,6 @@
 @import "tailwindcss";
-@source "../node_modules/@uiforge/core/dist-lib";
+/* Note: @uiforge/core/style.css already bundles Core's pre-compiled Tailwind & semantic tokens.
+   Do NOT @source the obfuscated dist-lib JS bundle, and keep index.css imported BEFORE App/Core CSS. */
 
 :root {
   --color-primary: #3b82f6;
