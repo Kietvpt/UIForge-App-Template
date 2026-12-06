@@ -84,10 +84,12 @@ jobs:
           chmod 600 ~/.ssh/id_deploy
           ssh-keyscan -H "${{ secrets.VPS_HOST }}" >> ~/.ssh/known_hosts
 
-      - name: Upload docker-compose.prod.yml & Caddyfile to VPS
+      - name: Upload docker-compose.prod.yml, Caddyfile & scripts to VPS
         run: |
-          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "mkdir -p /opt/uiforge-demo"
+          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "mkdir -p /opt/uiforge-demo/scripts"
           scp -i ~/.ssh/id_deploy docker-compose.prod.yml Caddyfile "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/opt/uiforge-demo/"
+          scp -i ~/.ssh/id_deploy scripts/reset-demo-vps.sh "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}:/opt/uiforge-demo/scripts/"
+          ssh -i ~/.ssh/id_deploy "${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }}" "sed -i 's/\r$//' /opt/uiforge-demo/scripts/reset-demo-vps.sh && chmod +x /opt/uiforge-demo/scripts/reset-demo-vps.sh"
 
       - name: Pull Images & Restart Services on VPS
         env:
