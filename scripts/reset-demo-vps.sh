@@ -6,10 +6,10 @@
 # WITHOUT deleting caddy_data / caddy_config (protects Let's Encrypt SSL certs!).
 #
 # Usage (on VPS inside /opt/uiforge-demo):
-#   bash scripts/reset-demo-vps.sh                  # Interactive reset + pull latest
-#   bash scripts/reset-demo-vps.sh -y               # Non-interactive reset + pull latest
+#   bash scripts/reset-demo-vps.sh                  # Interactive DB reset (uses already-deployed GHCR images)
+#   bash scripts/reset-demo-vps.sh -y               # Non-interactive DB reset (fast, no GHCR auth needed)
 #   bash scripts/reset-demo-vps.sh -y --backup      # Backup DB (.sql.gz) before wiping
-#   bash scripts/reset-demo-vps.sh -y --no-pull     # Wipe DB only (reuse current images)
+#   bash scripts/reset-demo-vps.sh -y --pull        # Also pull latest GHCR images (requires docker login ghcr.io)
 #   bash scripts/reset-demo-vps.sh -y --keep-uploads
 # ==============================================================================
 
@@ -17,13 +17,14 @@ set -euo pipefail
 
 COMPOSE_FILE="${COMPOSE_FILE:-docker-compose.prod.yml}"
 AUTO_YES=false
-PULL_IMAGES=true
+PULL_IMAGES=false
 KEEP_UPLOADS=false
 DO_BACKUP=false
 
 for arg in "$@"; do
   case "$arg" in
     -y|--yes) AUTO_YES=true ;;
+    --pull) PULL_IMAGES=true ;;
     --no-pull) PULL_IMAGES=false ;;
     --keep-uploads) KEEP_UPLOADS=true ;;
     --backup) DO_BACKUP=true ;;
