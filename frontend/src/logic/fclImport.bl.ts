@@ -3,7 +3,7 @@
  * Kế thừa nghiệp vụ FCL Import từ C# Core
  */
 
-import { useMasterDetailStore, openPopup, openTab } from '@uiforge/core'
+import { useMasterDetailStore, openPopup, openTab } from '@uiforge/core/runtime'
 
 export interface BLContext {
   componentId?: string

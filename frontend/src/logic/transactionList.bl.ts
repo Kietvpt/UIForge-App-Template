@@ -1,4 +1,4 @@
-import { openTab, openPopup, useDataEngine, useEditorStore } from '@uiforge/core'
+import { openTab, openPopup, useDataEngine, useEditorStore } from '@uiforge/core/runtime'
 import { transactionDetailBL } from './transactionDetail.bl'
 
 function getDetailFeatureId(): string {

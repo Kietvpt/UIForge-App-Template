@@ -1,7 +1,13 @@
-import { UIForgeApp, setApiBaseUrl } from '@uiforge/core'
+import React, { Suspense } from 'react'
+import { setApiBaseUrl } from '@uiforge/core/runtime'
 import '@uiforge/core/style.css'
-// Đăng ký toàn bộ các module Business Logic mẫu
+// Đăng ký toàn bộ các module Business Logic mẫu (dùng nhẹ @uiforge/core/runtime)
 import './logic'
+
+// Lazy-load UIForge Studio Shell từ @uiforge/core/studio (SDD-019 v2.0 Multi-Entrypoint)
+const LazyUIForgeApp = React.lazy(() =>
+  import('@uiforge/core/studio').then((m) => ({ default: m.UIForgeApp }))
+)
 
 // Thiết lập API URL đồng bộ ngay trước khi render:
 // - Ưu tiên VITE_API_URL nếu có
@@ -16,7 +22,17 @@ const resolvedApiUrl =
 setApiBaseUrl(resolvedApiUrl)
 
 export function App() {
-  return <UIForgeApp />
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-300 text-xs font-mono">
+          Đang khởi tạo UIForge Workspace...
+        </div>
+      }
+    >
+      <LazyUIForgeApp />
+    </Suspense>
+  )
 }
 
 export default App

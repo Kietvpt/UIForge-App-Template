@@ -1,4 +1,4 @@
-import { registerBL } from '@uiforge/core'
+import { registerBL } from '@uiforge/core/runtime'
 import * as customerBL from './customerManagement.bl'
 import * as dashboardBL from './dashboard.bl'
 import * as fclImportBL from './fclImport.bl'

@@ -4,7 +4,7 @@ import {
   saveActiveFeatureIdToUrl,
   isDetailFeature,
   getApiUrl,
-} from '@uiforge/core'
+} from '@uiforge/core/runtime'
 import { TransactionItem } from './transactionList.bl'
 
 export class TransactionDetailBL {
